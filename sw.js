@@ -1,4 +1,4 @@
-const CACHE_NAME = 'wa-backup-cache-v11';
+const CACHE_NAME = 'wa-backup-cache-v12';
 const STATIC_ASSETS = [
   './',
   './index.html',
@@ -37,7 +37,7 @@ self.addEventListener('fetch', (e) => {
   // Network-First for HTML pages so changes update immediately
   if (e.request.mode === 'navigate' || e.request.headers.get('accept')?.includes('text/html')) {
     e.respondWith(
-      fetch(e.request).then((response) => {
+      fetch(e.request, { cache: 'no-store' }).then((response) => {
         if (response && response.status === 200) {
           const toCache = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(e.request, toCache));
